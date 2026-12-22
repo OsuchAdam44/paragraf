@@ -1,0 +1,14 @@
+<div id="<%= @start %>">
+<h1> Wybierz przygodę! </h1>
+</div>
+
+<div>
+<%= form_with url: "/step", method: :post do |form| %>
+  <%= form.label :adventure, "Choose your adventure:" %>
+  <br/>
+  <%= form.select :adventure, @games %>
+  <br/>
+  <%= form.submit "Confirm" %>
+<% end %>
+
+</div>

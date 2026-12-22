@@ -1,0 +1,32 @@
+<%= form_with(model: direction) do |form| %>
+  <% if direction.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(direction.errors.count, "error") %> prohibited this direction from being saved:</h2>
+
+      <ul>
+        <% direction.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :previous_paragraph, style: "display: block" %>
+    <%= form.number_field :previous_paragraph %>
+  </div>
+
+  <div>
+    <%= form.label :next_paragraph, style: "display: block" %>
+    <%= form.number_field :next_paragraph %>
+  </div>
+
+  <div>
+    <%= form.label :content, style: "display: block" %>
+    <%= form.textarea :content %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
