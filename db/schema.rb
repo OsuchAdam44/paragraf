@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_222800) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_020748) do
   create_table "actions", force: :cascade do |t|
     t.integer "previous_paragraph_id"
     t.integer "next_paragraph_id"
@@ -25,6 +25,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_222800) do
     t.text "content"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "game_id"
   end
 
   create_table "games", force: :cascade do |t|
@@ -38,5 +39,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_222800) do
     t.string "content"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "game_id"
   end
 end

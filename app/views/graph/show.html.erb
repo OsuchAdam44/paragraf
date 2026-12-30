@@ -1,0 +1,19 @@
+<h1 id="Title" > <%= @game.name %> </h1>
+
+<% @directions.each do |direction| %>
+  <%= direction.id %>: 
+  (<%= direction.previous_paragraph %> -> <%= direction.next_paragraph %>)
+  <%= direction.content %>
+  <%= link_to "Edit!", edit_direction_path(direction) %>
+  <br />
+<% end %>
+
+<br />
+
+
+<% @paragraphs.each do |paragraph| %>
+  <%= paragraph.id %>: 
+  <%= paragraph.content %>
+  <%= link_to "Edit!", edit_paragraph_path(paragraph) %>
+  <br />
+<% end %>
