@@ -1,16 +1,11 @@
-<%= debug @game %>
-
-<%= debug @paragraph %>
-
-<%= debug @directions %>
-
 <h1 id="Title" > <%= @game.name %> </h1>
 
 <p id="Paragraph_content"> <%= @paragraph.content %> </p>
 
-<%= form_with url: "/step", method: :post do |form| %>
-
-  <% @directions.each do |direction| %>
-    <%= form.submit direction.content %>
+<% @directions.each do |direction| %>
+  <%= form_with url: "/step", method: :post do |form| %>
+    <%= form.hidden_field :adventure, value: @game.name %>
+    <%= form.hidden_field :next_paragraph, value: direction.next_paragraph %>
+    <%= form.submit direction.content %> 
   <% end %>
 <% end %>

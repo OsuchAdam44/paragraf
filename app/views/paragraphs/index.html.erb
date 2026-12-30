@@ -6,6 +6,7 @@
 
 <div id="paragraphs">
   <% @paragraphs.each do |paragraph| %>
+    <%= paragraph.id %>
     <%= render paragraph %>
     <p>
       <%= link_to "Show this paragraph", paragraph %>
